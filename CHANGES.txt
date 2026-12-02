@@ -13,6 +13,7 @@ Revision 0.4.11, released XX-XXX-202X
 - Updated RFC9909 to correct a typo; id_slh_dsa_shake_256f in now correct
 - Updated RFC10002 comments to show Errata 9155 is already addressed
 - Added RFC10089 for STIR OCSP Telephone Number Query Extension
+- Updated the test for RFC9908 for Errata 9383
 
 Revision 0.4.10, released 13-APR-2026
 -------------------------------------
