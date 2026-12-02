@@ -1,7 +1,9 @@
 #
 # This file is part of pyasn1-alt-modules software.
 #
-# Created by Russ Housley
+# Created by Russ Housley.
+# Modified by Russ Housley for for Errata 9383 in RFC9908Section5_3TestCase.
+#
 # Copyright (c) 2025-2026, Vigil Security, LLC
 # License: http://vigilsec.com/pyasn1-alt-modules-license.txt
 #
@@ -109,8 +111,9 @@ BgEBAQEWBggqhkjOPQQDAw==
 
 class RFC9908Section5_3TestCase(unittest.TestCase):
     pem_text = """\
-MEUGCSqGSIb3DQEJBzASBgcqhkjOPQIBMQcGBSuBBAAjBgkq
-hkiG9w0BCRQGCgmSJomT8ixkAQUGA1UEBQYIKoZIzj0EAwQ=
+MFkGCSqGSIb3DQEJBzASBgcqhkjOPQIBMQcGBSuBBAAjMC4G
+CSqGSIb3DQEJDjEhMB8wHQYDVR0RBBYwFIEScG90YXRvQGV4
+YW1wbGUuY29tBggqhkjOPQQDBA==
 """
 
     def setUp(self):
@@ -126,6 +129,8 @@ hkiG9w0BCRQGCgmSJomT8ixkAQUGA1UEBQYIKoZIzj0EAwQ=
         attr_count = 0
         oid_count = 0
         ecc_count = 0
+        san_count = 0
+
         for entry in asn1Object:
             if entry.getName() == 'oid':
                 oid_count += 1
@@ -140,10 +145,30 @@ hkiG9w0BCRQGCgmSJomT8ixkAQUGA1UEBQYIKoZIzj0EAwQ=
                         der_encoder(p))
                     self.assertEqual(rfc5480.secp521r1, p) 
                     ecc_count +=1
+                if entry['attribute']['attrType'] == rfc2985.pkcs_9_at_extensionRequest:
+                    extns, rest = der_decoder(entry['attribute']['attrValues'][0],
+                        asn1Spec=rfc9908.ExtensionTemplates())
+                    self.assertFalse(rest)
+                    self.assertTrue(extns.prettyPrint())
+                    self.assertEqual(entry['attribute']['attrValues'][0],
+                        der_encoder(extns))
+                    self.assertEqual(1, len(extns))
+        
+                    extn = extns[0]
+                    self.assertEqual(rfc5280.id_ce_subjectAltName, extn['extnID'])
+                    san, rest = der_decoder(extn['extnValue'],
+                        asn1Spec=rfc5280.SubjectAltName())
+                    self.assertFalse(rest)
+                    self.assertTrue(san.prettyPrint())
+                    self.assertEqual(extn['extnValue'], der_encoder(san))
+                    self.assertEqual(1, len(san))
+                    self.assertEqual('potato@example.com', san[0]['rfc822Name'])
+                    san_count += 1
 
-        self.assertEqual(1, attr_count)
-        self.assertEqual(5, oid_count)
+        self.assertEqual(2, attr_count)
+        self.assertEqual(2, oid_count)
         self.assertEqual(1, ecc_count)
+        self.assertEqual(1, san_count)
 
 
 class RFC9908Section5_4TestCase(unittest.TestCase):
