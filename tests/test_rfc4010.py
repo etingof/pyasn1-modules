@@ -1,9 +1,9 @@
 #
-# This file is part of pyasn1-modules software.
+# This file is part of pyasn1-alt-modules software.
 #
 # Created by Russ Housley
-# Copyright (c) 2019, Vigil Security, LLC
-# License: http://snmplabs.com/pyasn1/license.html
+# Copyright (c) 2019-2026, Vigil Security, LLC
+# License: http://vigilsec.com/pyasn1-alt-modules-license.txt
 #
 
 import sys
@@ -14,11 +14,11 @@ from pyasn1.codec.der.encoder import encode as der_encoder
 
 from pyasn1.type import univ
 
-from pyasn1_modules import pem
-from pyasn1_modules import rfc4010
-from pyasn1_modules import rfc5280
-from pyasn1_modules import rfc5652
-from pyasn1_modules import rfc5751
+from pyasn1_alt_modules import pem
+from pyasn1_alt_modules import rfc4010
+from pyasn1_alt_modules import rfc5280
+from pyasn1_alt_modules import rfc5652
+from pyasn1_alt_modules import rfc5751
 
 
 class EnvelopedDataTestCase(unittest.TestCase):
@@ -92,7 +92,7 @@ pgjZF3edo0Cez10epK+S
         self.assertFalse(rest)
         self.assertTrue(asn1Object.prettyPrint())
         self.assertEqual(substrate, der_encoder(asn1Object))
-        self.assertTrue(asn1Object['contentType'] in rfc5652.cmsContentTypesMap.keys())
+        self.assertIn(asn1Object['contentType'], rfc5652.cmsContentTypesMap.keys())
 
         kekri = asn1Object['content']['recipientInfos'][0]['kekri']
         kwa = kekri['keyEncryptionAlgorithm']

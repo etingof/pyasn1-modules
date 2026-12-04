@@ -1,8 +1,8 @@
 #
-# This file is part of pyasn1-modules software.
+# This file is part of pyasn1-alt-modules software.
 #
-# Copyright (c) 2020, Vigil Security, LLC
-# License: http://snmplabs.com/pyasn1/license.html
+# Copyright (c) 2020-2026, Vigil Security, LLC
+# License: http://vigilsec.com/pyasn1-alt-modules-license.txt
 #
 import sys
 import unittest
@@ -12,12 +12,13 @@ from pyasn1.codec.der.encoder import encode as der_encoder
 
 from pyasn1.type import univ
 
-from pyasn1_modules import pem
-from pyasn1_modules import rfc2985
-from pyasn1_modules import rfc5652
-from pyasn1_modules import rfc5280
-from pyasn1_modules import rfc6211
-from pyasn1_modules import rfc8702
+from pyasn1_alt_modules import pem
+from pyasn1_alt_modules import rfc2985
+from pyasn1_alt_modules import rfc5652
+from pyasn1_alt_modules import rfc5280
+from pyasn1_alt_modules import rfc6211
+from pyasn1_alt_modules import rfc8702
+from pyasn1_alt_modules import opentypemap
 
 
 class AlgorithmIdentifierTestCase(unittest.TestCase):
@@ -51,7 +52,7 @@ BQcGHzAKBggrBgEFBQcGIDAKBggrBgEFBQcGIQ==
 
 class AuthenticatedDataTestCase(unittest.TestCase):
     auth_message_pem_text = """\
-MIIDqgYLKoZIhvcNAQkQAQKgggOZMIIDlQIBADGCAk8wggJLAgEAMDMwJjEUMBIG
+MIIDnAYLKoZIhvcNAQkQAQKgggOLMIIDhwIBADGCAk8wggJLAgEAMDMwJjEUMBIG
 A1UECgwLZXhhbXBsZS5jb20xDjAMBgNVBAMMBUFsaWNlAgkAg/ULtwvVxA4wDQYJ
 KoZIhvcNAQEBBQAEggIAdZphtN3x8a8kZoAFY15HYRD6JyPBueRUhLbTPoOH3pZ9
 xeDK+zVXGlahl1y1UOe+McEx2oD7cxAkhFuruNZMrCYEBCTZMwVhyEOZlBXdZEs8
@@ -65,12 +66,12 @@ fm92qNlAQA/T0+ocjs6gA9zOLx+wD1zqM13hMD/L+T2OHL/WgvGb62JLrNHXuPWA
 OX1I97YUP4Qq6OGkjK064Bq6o8+e5+NmIOBcygYRv6wA7vGkmPLSWbnw99qD728b
 Bh84fC3EjItdusqGIwjzL0eSUWXJ5eu0Z3mYhJGN1pe0R/TEB5ibiJsMLpWAr3gw
 FQYJYIZIAWUDBAITMAgEBnB5YXNuMaELBglghkgBZQMEAgswNQYJKoZIhvcNAQcB
-oCgEJldhdHNvbiwgY29tZSBoZXJlIC0gSSB3YW50IHRvIHNlZSB5b3UuooG/MBgG
-CSqGSIb3DQEJAzELBgkqhkiG9w0BBwEwHAYJKoZIhvcNAQkFMQ8XDTE5MDkxOTEz
-NDEwMFowHwYJKoZIhvcNAQkEMRIEENiFx45okcgTCVIBhhgF+ogwLwYLKoZIhvcN
-AQkQAgQxIDAeDBFXYXRzb24sIGNvbWUgaGVyZQYJKoZIhvcNAQcBMDMGCSqGSIb3
-DQEJNDEmMCQwCwYJYIZIAWUDBAILohUGCWCGSAFlAwQCEzAIBAZweWFzbjEEIBxm
-7hx+iivDlWYp8iUmYYbc2xkpBAcTACkWH+KBRZuF
+oCgEJldhdHNvbiwgY29tZSBoZXJlIC0gSSB3YW50IHRvIHNlZSB5b3UuooGxMA8G
+CSqGSIb3DQEJBDECBAAwGAYJKoZIhvcNAQkDMQsGCSqGSIb3DQEHATAcBgkqhkiG
+9w0BCQUxDxcNMTkwOTE5MTM0MTAwWjAvBgsqhkiG9w0BCRACBDEgMB4MEVdhdHNv
+biwgY29tZSBoZXJlBgkqhkiG9w0BBwEwNQYLKoZIhvcNAQkQAjQxJjAkMAsGCWCG
+SAFlAwQCC6IVBglghkgBZQMEAhMwCAQGcHlhc24xBCCw66ebWrAmWdqCE1mrMjop
+1vMRtCnzH7XrA7FzHnTqqA==
 """
 
     def setUp(self):
@@ -98,10 +99,9 @@ DQEJNDEmMCQwCwYJYIZIAWUDBAILohUGCWCGSAFlAwQCEzAIBAZweWFzbjEEIBxm
         self.assertEqual(
             rfc8702.id_KMACWithSHAKE128, ad_mac['algorithm'])
 
-        kmac128_p, rest = der_decoder(
-            ad_mac['parameters'],
-            asn1Spec=rfc5280.algorithmIdentifierMap[ad_mac['algorithm']])
-
+        algorithmIdentifierMap = opentypemap.get('algorithmIdentifierMap')
+        kmac128_p, rest = der_decoder(ad_mac['parameters'],
+            asn1Spec=algorithmIdentifierMap[ad_mac['algorithm']])
         self.assertFalse(rest)
         self.assertTrue(kmac128_p.prettyPrint())
         self.assertEqual(ad_mac['parameters'], der_encoder(kmac128_p))
@@ -112,20 +112,16 @@ DQEJNDEmMCQwCwYJYIZIAWUDBAILohUGCWCGSAFlAwQCEzAIBAZweWFzbjEEIBxm
         found_kmac128_params = False
         for attr in ad['authAttrs']:
             if attr['attrType'] == rfc6211.id_aa_cmsAlgorithmProtect:
-                av, rest = der_decoder(
-                    attr['attrValues'][0],
+                av, rest = der_decoder(attr['attrValues'][0],
                     asn1Spec=rfc6211.CMSAlgorithmProtection())
-
                 self.assertFalse(rest)
                 self.assertTrue(av.prettyPrint())
                 self.assertEqual(attr['attrValues'][0], der_encoder(av))
         
                 self.assertEqual(
                     rfc8702.id_shake128, av['digestAlgorithm']['algorithm'])
-
                 self.assertEqual(
                     rfc8702.id_KMACWithSHAKE128, av['macAlgorithm']['algorithm'])
-
                 found_kmac128_params = True
 
         self.assertTrue(found_kmac128_params)

@@ -1,12 +1,210 @@
+Revision 0.4.11, released XX-XXX-202X
+-------------------------------------
+- Added RFC9977 for Publishing End-Site Prefix Lengths
+- Added RFC10002 for Certificate Management over CMS (CMC)
+- Include synonyms in RFC10002 for long standing typos in the Internet-Draft
+- Added RFC8366 for ANIMA Voucher Artifact for Bootstrapping Protocols
+- Added RFC9999 for RATS Conceptual Messages Wrapper (CMW)
+- Added RFC10031 for Media Access Control (MAC) Addresses in X.509 Certificates
+- Added RFC10073 for Composite ML-DSA Signatures in X.509 PKI
+- Added RFC10082 for Composite ML-DSA Signatures in CMS
+- Corrected RFC6211 for Errata 9144, which fixes the OID in this module
+- Updated RFC9909 to correct a typo; id_slh_dsa_shake_256f is now correct
+- Updated RFC10002 comments to show Errata 9155 is already addressed
+- Added RFC10089 for STIR OCSP Telephone Number Query Extension
+- Updated the test for RFC9908 for Errata 9383
 
-Revision 0.3.0, released XX-03-2020
+Revision 0.4.10, released 13-APR-2026
+-------------------------------------
+- Added RFC9939 for PKCS #8 Private-Key Information Content Types
+- Updated RFC9763 for Errata 8750
+- Corrected component ordering in CertStatus in rfc9480.py by Guiliano Lehmann
+- Corrected component ordering in CertStatus in rfc9810.py by Guiliano Lehmann
+- Updated tests for correct component ordering in CertStatus in test_rfc9480.py
+- Updated tests for correct component ordering in CertStatus in test_rfc9810.py
+
+Revision 0.4.9, released 13-FEB-2026
+------------------------------------
+- Added RFC9935 for Algorithm Identifiers for ML-KEM in Certificates
+- Added RFC9936 for Algorithm Identifiers for ML-KEM in CMS KEMRecipientInfo
+- Corrected problems in rfc9480.py identified by Guiliano Lehmann
+- Corrected problems in rfc9810.py identified by Guiliano Lehmann
+- Added RFC9925 for Unsigned X.509 Certificates
+
+Revision 0.4.8, released 04-FEB-2026
+------------------------------------
+- Update the copyright comment lines for 2026
+- Fix RFC9881 from CBonnell; see https://www.rfc-editor.org/errata/eid8699
+
+Revision 0.4.7, released 22-DEC-2025
+------------------------------------
+- Cleanup setup.cfg and setup.py
+- Added RFC9763 for Related Certificates for Use in Multiple Authentications
+  within a Protocol
+- Add RFC5794 providing the ARIA Encryption Algorithm, which is possible
+  since pyasn1 0.6.0 and later includes support for univ.RelativeOID
+- Add RFC8295 providing Enrollment over Secure Transport (EST) Extensions
+- Add RFC4212 providing Alternative Certificate Formats for the PKIX
+  Certificate Management Protocols
+- Add RFC9802 providing HSS/LMS, XMSS, and XMSS^MT Hash-based Signature
+  Algorithms for X.509
+- Add RFC9810 providing Certificate Management Protocol (CMP)
+- Add RFC9814 providing SLH-DSA Signature Algorithm for the CMS
+- Add RFC9809 providing X.509 Certificate Extended Key Usage (EKU) values
+  for configuration, updates, and safety communication
+- Added RFC9879 for Use of PBMAC1 in the PKCS #12 Syntax, which updates RFC9579
+- Added RFC9881 for Algorithm Identifiers for ML-DSA in Certificates and CRLs
+- Dropped support for EOL Python 3.8, and 3.9; added support for Python 3.14
+- Added RFC9882 for Algorithm Identifiers for ML-DSA in CMS
+- Added RFC9883 for An Attribute for Statement of Possession of a Private Key
+- Updated the link to the pyasn1 project in README.md
+- Correct the URL to the license file in rfc8295.py
+- Add RFC9632 providing CMS Content Type for Geofeed Data (replaces RFC9092)
+- Add RFC9908 providing Clarification of RFC7030 CSR Attributes definition
+- Add RFC9909 providing SLH-DSA Signature Algorithm for Certificates
+
+Revision 0.4.6, released 25-MAR-2025
+------------------------------------
+- Added RFC9688 for SHA3 One-way Hash Functions in the CMS
+- Improve RFC9688 handling of KDF2 and KDF3 entries in algorithm identifier map
+- Added RFC9691 for RPKI Signed Trust Anchor List
+- Added RFC9708 for HSS/LMS Hash-based Signature Algorithm for CMS
+- Update the copyright comment lines for 2025
+- Added RFC9709 for Encryption Key Derivation in the CMS using HKDF with SHA-256
+- Require pyasn1 0.6.0 so that RelativeOID can be used in the future.
+- Added RFC9690 for KEM-RSA Algorithm with CMS KEMRecipientInfo
+- Added RFC9734 for X.509 Certificate EKU for Instant Messaging URIs
+- Added support for Python 3.13.
+
+Revision 0.4.5, released 02-09-2024
 -----------------------------------
+- Require pyasn1 0.5.0 to force people to the maintained version
+- Dropped support for EOL Python 2.7, 3.6, and 3.7
+- Added RFC9598 for Internationalized Email Addresses in X.509 Certificates
+- Added RFC9582 for RPKI Route Origin Authorizations (ROAs)
+- Added RFC9579 for Use of PBMAC1 in the PKCS #12 Syntax
+- Improve RFC9480 by updating the algorithm identifier map and fix typo
+- Improve RFC8708 by addressing errata eid7963, which only changes a comment
+- Added RFC9608 for the noRevAvail Certificate Extension
+- Improve RFC6401 by addressing errata eid3943, eid5931, and eid6571
+- Added RFC9629 for CMS KEMRecipientInfo
+- Added RFC9654 for Online Certificate Status Protocol (OCSP) Nonce Extension
 
-- Added support for Python 3.8.
+Revision 0.4.4, released 03-22-2024
+-----------------------------------
+- Added support for Python 3.12, and dropped support for Python 3.5.
+- Added RFC9548 for Generating Transport Key Containers Using the GOST Algorithms
+- Added RFC8964 for Online Certificate Status Protocol (OCSP) with Nonce constraints
+- Modified RFC9480 (CMP updates) to make InfoTypeAndValue['infoType'] optional
+
+Revision 0.4.3, released 08-02-2024
+-----------------------------------
+- Update the copyright comment lines for 2024
+- Include support for Python 3.11 in setup.py
+- Update RFC9215 to use OID names from RFC 9215 for GOST R 34.10-2012
+- Added RFC9385 providing GOST R 34.10-2012 Algorithm for IKEv2
+- Added RFC9345 providing Delegated Credentials for TLS and DTLS
+- Added RFC3546 providing PkiPath as used in TLS Extensions
+- Added RFC4366 providing PkiPath as used in TLS Extensions
+- Added RFC9399 providing Logotypes in X.509 Certificates
+- Dropped RFC5794 because the support for RELATIVE-OID is too fragile
+- Added RFC9480 providing Certificate Management Protocol (CMP) updates
+- Added RFC9481 providing Certificate Management Protocol (CMP) algorithms
+- Update RFC5280 to add size constraint to policyQualifiers field of PolicyInformation
+- Added RFC9509 providing Extended Key Usage (EKU) for 5G Network Functions
+- Update RFC3739 to apply https://www.rfc-editor.org/errata/eid7802
+
+Revision 0.4.2, released 09-01-2023
+-----------------------------------
+- Added RFC2898 providing PKCS #5, Version 2.0
+- Added RFC9215 providing GOST R 34.10-2012 and GOST R 34.11-2012 Algorithms
+- Added RFC5698 providing Data Structure for the Security Suitability of
+  Cryptographic Algorithms (DSSC)
+- Added RFC9286 providing RPKI Manifests, which obsoletes RFC6484
+- Improve tests for RFC2985, RFC370, RFC3657, RFC4010, RFC4055, RFC6494,
+  RFC7914, and RFC8692
+- Added RFC9289 providing Extended Key Usage values for RPC over TLS
+- Modified RFC9286 to apply https://www.rfc-editor.org/errata/eid7118
+- Added RFC9323 providing RPKI Signed Checklist (RSC)
+- Added RFC9336 providing Extended Key Usage (EKU) for Document Signing
+- Added RFC9337 providing GOST Algorithms with PKCS#5
+- Correct typo in a comment in RFC8708
+- Added RFC9310 providing 5G NF Types certificate extension
+
+Revision 0.4.1, released 16-02-2022
+-----------------------------------
+- Update RFC4210 to import from RFC 5280, RFC 4211, and RFC6402 instead of
+  earlier RFCs covering the same things
+- Update RFC4211 to import from RFC 5280 and RFC5252 instead of earlier
+  RFCs covering the same things, and to include an opentype map for
+  AttributeTypeAndValue
+- Add RFC9118 providing Enhanced JWT Claim Constraints certificate extension
+- Add RFC2743 providing GSSAPI Tokens
+- Add addon providing a place for features that are not supported by pyasn1;
+  addon.RelativeOID is the first add-on feature
+- Add RFC5794 providing the ARIA Encryption Algorithm
+- Add RFC9174 providing naming and extended key usage for the Delay-Tolerant
+  Networking TCP Convergence Layer Version 4
+- Improve the test for RFC6486
+- Improve the test for RFC9174
+- Update the copyright lines for 2022
+- Improve RFC3709 to enforce WITH COMPONENTS constraints
+- Add RFC9189 providing GOST Cipher Suites for TLS 1.2
+- Improve RFC5280 by adding defined policy qualifiers to map (CBonnell)
+
+Revision 0.4.0, released 10-07-2021
+-----------------------------------
+- Added opentypemap to manage the open type maps for all modules
+- Add RFC9092 providing CMS Content Type for Geofeed Data
+
+Revision 0.3.2, released 14-06-2021
+-----------------------------------
+- Modified RFC5280 to use CRLNumber() in the extensions opentype map.
+
+Revision 0.3.1, released 13-06-2021
+-----------------------------------
+- Add RFC4056 providing RSASSA-PSS Signature Algorithm in CMS
+- Add RFC4059 providing Warranty Certificate Extension
+- Add RFC4262 providing S/MIME Capabilities Certificate Extension
+- Add RFC4998 providing Evidence Record Syntax (ERS)
+- Add RFC5055 providing Server-Based Certificate Validation Protocol (SCVP)
+- Add RFC5276 providing SCVP updates to convey Long-Term Evidence Records
+- Add RFC5544 providing the TimeStampedData Content Type
+- Add RFC6066 providing PkiPath for the pkix-pkipath media type
+- Add RFC6492 providing a protocol for provisioning RPKI certificates
+- Add RFC6962 providing Certificate Transparency
+- Add RFC7693 providing BLAKE2 Cryptographic Hash and MAC
+- Add RFC7836 providing algorithms identifiers and parameters for
+  GOST R 34.10-2012 and GOST R 34.11-2012
+- Modified RFC4357 to support the new parameter set in RFC7836
+- Add RFC8994 providing ACP Node Name in X.509 Certificates
+- Add RFC8995 providing the masa-url certificate extension used by BRSKI
+- Add RFC9044 providing algorithm identifiers for AES-GMAC
+- Modified RFC4055 to include the PKCS#1 v1.5 algorithm identifiers
+- Add RFC2040 providing identifiers for RC5
+- Add RFC2528 providing identifiers for the Key Exchange Algorithm (KEA)
+- Add RFC3217 providing identifiers for Triple-DES and RC2 Key Wrapping 
+- Add RFC3874 providing identifiers for SHA-224
+- Add RFC4231 providing identifiers for HMAC-SHA-224, HMAC-SHA-256,
+  HMAC-SHA-384, and HMAC-SHA-512
+- Add RFC6484 providing the RPKI Certificate Policy identifier
+- Add RFC6493 providing the RPKI Ghostbusters Record
+- Add RFC6494 providing the extended key usage identifiers for use with
+  SEcure Neighbor Discovery (SEND) certificate profile
+- Add RFC8737 providing the ACME TLS ALPN Challenge Certificate Extension
+- Add RFC8951 providing Enrollment over Secure Transport (EST) clarifications
+- Add a simple test for the RFC6170 module
+- Add RFC8894 providing Simple Certificate Enrolment Protocol (SCEP)
+- Modified RFC5990 to update the S/MIME Capabilities map
+- Improve test routines for RFC6664
+
+Revision 0.3.0, released 08-06-2021
+-----------------------------------
+- Added support for Python 3.8
 - Added tox runner with a handful of basic jobs
 - Add RFC3125 providing Electronic Signature Policies
 - Add RFC5126 providing CMS Advanced Electronic Signatures (CAdES)
-- Removed support for EOL Pythons 2.4, 2.5, 2.6, 3.2, 3.3 and 3.4.
+- Removed support for EOL Pythons 2.4, 2.5, 2.6, 3.2, 3.3 and 3.4
 - Improve test routines for RFC5126
 - Add RFC4387 providing Certificate Store Access via HTTP
 - Changed assertion in unit tests from Python built-in to `unittest`
@@ -39,12 +237,14 @@ Revision 0.3.0, released XX-03-2020
 - Add RFC5275 providing CMS Symmetric Key Management and Distribution
 - Add RFC8702 providing SHAKE One-way Hash Functions in the CMS
 - Add RFC8708 providing HSS/LMS Hash-based Signature Algorithm for CMS
-- Advance copyright statement to year 2020
 - Add RFC8769 providing CBOR and CBOR Sequence content types for CMS
+- Improve the test routine for RFC4055
+- Fork from pyasn1-modules to create pyasn1-alt-modules
+- Advance copyright statement to year 2021
+- Update pointer to license file
 
 Revision 0.2.8, released 16-11-2019
 -----------------------------------
-
 - Improve test routines for modules that use certificate extensions
 - Improve test for RFC3709 with a real world certificate
 - Added RFC7633 providing TLS Features Certificate Extension
@@ -85,7 +285,6 @@ Revision 0.2.8, released 16-11-2019
 
 Revision 0.2.7, released 09-10-2019
 -----------------------------------
-
 - Added maps for use with openType to RFC 3565
 - Added RFC2985 providing PKCS#9 Attributes
 - Added RFC3770 providing Certificate Extensions and Attributes for
@@ -133,7 +332,6 @@ Revision 0.2.7, released 09-10-2019
 
 Revision 0.2.6, released 31-07-2019
 -----------------------------------
-
 - Added RFC3560 providing RSAES-OAEP Key Transport Algorithm
   in CMS
 - Added RFC6019 providing BinaryTime - an alternate format
@@ -176,7 +374,6 @@ Revision 0.2.6, released 31-07-2019
 
 Revision 0.2.5, released 24-04-2019
 -----------------------------------
-
 - Added module RFC5958 providing Asymmetric Key Packages,
   which is essentially version 2 of the PrivateKeyInfo
   structure in PKCS#8 in RFC 5208
@@ -196,68 +393,57 @@ Revision 0.2.5, released 24-04-2019
 
 Revision 0.2.4, released 26-01-2018
 -----------------------------------
-
 - Added modules for RFC8226 implementing JWT Claim Constraints
   and TN Authorization List for X.509 certificate extensions
 - Fixed bug in `rfc5280.AlgorithmIdentifier` ANY type definition
 
 Revision 0.2.3, released 30-12-2018
 -----------------------------------
-
 - Added modules for RFC5083 and RFC5084 (CMS)
 - Copyright notice extended to the year 2019
 
 Revision 0.2.2, released 28-06-2018
 -----------------------------------
-
 - Copyright notice extended to the year 2018
 - Migrated references from SourceForge
 - rfc2986 module added
 
 Revision 0.2.1, released 23-11-2017
 -----------------------------------
-
 - Allow ANY DEFINED BY objects expanding automatically if requested
 - Imports PEP8'ed
 
 Revision 0.1.5, released 10-10-2017
 -----------------------------------
-
 - OCSP response blob fixed in test
 - Fixed wrong OCSP ResponderID components tagging
 
 Revision 0.1.4, released 07-09-2017
 -----------------------------------
-
 - Typo fixed in the dependency spec
 
 Revision 0.1.3, released 07-09-2017
 -----------------------------------
-
 - Apparently, pip>=1.5.6 is still widely used and it is not PEP440
   compliant. Had to replace the `~=` version dependency spec with a
   sequence of simple comparisons to remain compatible with the aging pip.
 
 Revision 0.1.2, released 07-09-2017
 -----------------------------------
-
 - Pinned to pyasn1 ~0.3.4
 
 Revision 0.1.1, released 27-08-2017
 -----------------------------------
-
 - Tests refactored into proper unit tests
 - pem.readBase64fromText() convenience function added
 - Pinned to pyasn1 0.3.3
 
 Revision 0.0.11, released 04-08-2017
 ------------------------------------
-
 - Fixed typo in ASN.1 definitions at rfc2315.py
 
 Revision 0.0.10, released 27-07-2017
 ------------------------------------
-
 * Fixed SequenceOf initializer to pass now-mandatory componentType
   keyword argument (since pyasn1 0.3.1)
 * Temporarily fixed recursive ASN.1 type definition to work with
@@ -265,7 +451,6 @@ Revision 0.0.10, released 27-07-2017
 
 Revision 0.0.9, released 01-06-2017
 -----------------------------------
-
 * More CRL data structures added (RFC3279)
 * Added X.509 certificate extensions map
 * Added X.509 attribute type map
@@ -276,7 +461,6 @@ Revision 0.0.9, released 01-06-2017
 
 Revision 0.0.8, released 28-09-2015
 -----------------------------------
-
 - Wheel distribution format now supported
 - Fix to misspelled rfc2459.id_at_sutname variable
 - Fix to misspelled rfc2459.NameConstraints component tag ID
@@ -284,20 +468,17 @@ Revision 0.0.8, released 28-09-2015
 
 Revision 0.0.7, released 01-08-2015
 -----------------------------------
-
 - Extensions added to text files, CVS attic flushed.
 - Fix to rfc2459.BasicConstraints syntax.
 
 Revision 0.0.6, released 21-06-2015
 -----------------------------------
-
 - Typo fix to id_kp_serverAuth object value
 - A test case for indefinite length encoding eliminated as it's
   forbidden in DER.
 
 Revision 0.0.5
 --------------
-
 - License updated to vanilla BSD 2-Clause to ease package use
   (http://opensource.org/licenses/BSD-2-Clause).
 - Missing components added to rfc4210.PKIBody.
@@ -306,7 +487,6 @@ Revision 0.0.5
 
 Revision 0.0.4
 --------------
-
 - CMP structures (RFC4210), cmpdump.py tool and test case added.
 - SNMPv2c Message syntax (RFC1901) properly defined.
 - Package version established in form of __init__.__version__
@@ -315,7 +495,6 @@ Revision 0.0.4
 
 Revision 0.0.3
 --------------
-
 - Text cases implemented
 - X.509 CRMF structures (RFC2511) and crmfdump.py tool added
 - X.509 CRL structures and crldump.py tool added
@@ -328,10 +507,8 @@ Revision 0.0.3
 - PEM files read function generalized to be used more universally.
 - complete PKIX1 '88 code implemented at rfc2459.py
 
-
 Revision 0.0.2
 --------------
-
 - Require pyasn1 >= 0.1.1
 - Fixes towards Py3K compatibility
   + use either of existing urllib module
@@ -341,5 +518,4 @@ Revision 0.0.2
 
 Revision 0.0.1a
 ---------------
-
 - Initial revision, most code carried from pyasn1 examples.

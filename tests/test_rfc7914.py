@@ -1,9 +1,9 @@
 #
-# This file is part of pyasn1-modules software.
+# This file is part of pyasn1-alt-modules software.
 #
 # Created by Russ Housley
-# Copyright (c) 2019, Vigil Security, LLC
-# License: http://snmplabs.com/pyasn1/license.html
+# Copyright (c) 2019-2026, Vigil Security, LLC
+# License: http://vigilsec.com/pyasn1-alt-modules-license.txt
 #
 import sys
 import unittest
@@ -11,11 +11,12 @@ import unittest
 from pyasn1.codec.der.decoder import decode as der_decoder
 from pyasn1.codec.der.encoder import encode as der_encoder
 
-from pyasn1_modules import pem
-from pyasn1_modules import rfc5280
-from pyasn1_modules import rfc5958
-from pyasn1_modules import rfc7914
-from pyasn1_modules import rfc8018
+from pyasn1_alt_modules import pem
+from pyasn1_alt_modules import rfc5280
+from pyasn1_alt_modules import rfc5958
+from pyasn1_alt_modules import rfc7914
+from pyasn1_alt_modules import rfc8018
+from pyasn1_alt_modules import opentypemap
 
 
 # From RFC 7914, Section 13
@@ -35,58 +36,46 @@ iBGY/Dls7B1TsWeGObE0sS1MXEpuREuloZjcsNVcNXWPlLdZtkSH6uwWzR0PyG/Z
     def testDerCodec(self):
         substrate = pem.readBase64fromText(self.pem_text)
         asn1Object, rest = der_decoder(substrate, asn1Spec=self.asn1Spec)
-
         self.assertFalse(rest)
         self.assertTrue(asn1Object.prettyPrint())
         self.assertEqual(substrate, der_encoder(asn1Object))
 
+        algorithmIdentifierMap = opentypemap.get('algorithmIdentifierMap')
         ea = asn1Object['encryptionAlgorithm']
-
         self.assertEqual(rfc8018.id_PBES2, ea['algorithm'])
-        self.assertIn(ea['algorithm'], rfc5280.algorithmIdentifierMap)
+        self.assertIn(ea['algorithm'], algorithmIdentifierMap)
 
-        params, rest = der_decoder(
-            ea['parameters'],
-            asn1Spec=rfc5280.algorithmIdentifierMap[ea['algorithm']])
-
+        params, rest = der_decoder(ea['parameters'],
+            asn1Spec=algorithmIdentifierMap[ea['algorithm']])
         self.assertFalse(rest)
         self.assertTrue(params.prettyPrint())
         self.assertEqual(ea['parameters'], der_encoder(params))
 
         kdf = params['keyDerivationFunc']
-
         self.assertEqual(rfc7914.id_scrypt, kdf['algorithm'])
-        self.assertIn(kdf['algorithm'], rfc5280.algorithmIdentifierMap)
+        self.assertIn(kdf['algorithm'], algorithmIdentifierMap)
 
-        kdfp, rest = der_decoder(
-            kdf['parameters'],
-            asn1Spec=rfc5280.algorithmIdentifierMap[kdf['algorithm']])
-
+        kdfp, rest = der_decoder(kdf['parameters'],
+            asn1Spec=algorithmIdentifierMap[kdf['algorithm']])
         self.assertFalse(rest)
         self.assertTrue(kdfp.prettyPrint())
-        self.assertTrue(kdf['parameters'], der_encoder(kdfp))
+        self.assertEqual(kdf['parameters'], der_encoder(kdfp))
         self.assertEqual(1048576, kdfp['costParameter'])
 
     def testOpenTypes(self):
         substrate = pem.readBase64fromText(self.pem_text)
-        asn1Object, rest = der_decoder(
-            substrate, asn1Spec=self.asn1Spec, decodeOpenTypes=True)
-
+        asn1Object, rest = der_decoder(substrate,
+            asn1Spec=self.asn1Spec, decodeOpenTypes=True)
         self.assertFalse(rest)
         self.assertTrue(asn1Object.prettyPrint())
         self.assertEqual(substrate, der_encoder(asn1Object))
 
         ea = asn1Object['encryptionAlgorithm']
-
         self.assertEqual(rfc8018.id_PBES2, ea['algorithm'])
-
         params = asn1Object['encryptionAlgorithm']['parameters']
-
         self.assertEqual(
             rfc7914.id_scrypt, params['keyDerivationFunc']['algorithm'])
-
         kdfp = params['keyDerivationFunc']['parameters']
-
         self.assertEqual(1048576, kdfp['costParameter'])
 
 

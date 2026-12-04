@@ -1,9 +1,9 @@
 #
-# This file is part of pyasn1-modules software.
+# This file is part of pyasn1-alt-modules software.
 #
 # Created by Russ Housley
-# Copyright (c) 2019, Vigil Security, LLC
-# License: http://snmplabs.com/pyasn1/license.html
+# Copyright (c) 2019-2026, Vigil Security, LLC
+# License: http://vigilsec.com/pyasn1-alt-modules-license.txt
 #
 import sys
 import unittest
@@ -12,9 +12,9 @@ from pyasn1.codec.der import decoder as der_decoder
 from pyasn1.codec.der import encoder as der_encoder
 from pyasn1.type import univ
 
-from pyasn1_modules import pem
-from pyasn1_modules import rfc5280
-from pyasn1_modules import rfc4055
+from pyasn1_alt_modules import pem
+from pyasn1_alt_modules import rfc5280
+from pyasn1_alt_modules import rfc4055
 
 
 class PSSDefautTestCase(unittest.TestCase):
@@ -29,8 +29,7 @@ class PSSDefautTestCase(unittest.TestCase):
 
         self.assertFalse(rest)
         self.assertTrue(asn1Object.prettyPrint())
-        self.assertTrue(rfc4055.id_RSASSA_PSS, asn1Object[0])
-        self.assertEqual(substrate, der_encoder.encode(asn1Object))
+        self.assertEqual(rfc4055.id_RSASSA_PSS, asn1Object[0])
         self.assertEqual(substrate, der_encoder.encode(asn1Object))
 
     def testOpenTypes(self):
@@ -58,8 +57,7 @@ class PSSSHA512TestCase(unittest.TestCase):
 
         self.assertFalse(rest)
         self.assertTrue(asn1Object.prettyPrint())
-        self.assertTrue(rfc4055.id_RSASSA_PSS, asn1Object[0])
-        self.assertEqual(substrate, der_encoder.encode(asn1Object))
+        self.assertEqual(rfc4055.id_RSASSA_PSS, asn1Object[0])
         self.assertEqual(substrate, der_encoder.encode(asn1Object))
 
     def testOpenTypes(self):
@@ -85,8 +83,7 @@ class OAEPDefautTestCase(unittest.TestCase):
         asn1Object, rest = der_decoder.decode(substrate, asn1Spec=self.asn1Spec)
         self.assertFalse(rest)
         self.assertTrue(asn1Object.prettyPrint())
-        self.assertTrue(rfc4055.id_RSAES_OAEP, asn1Object[0])
-        self.assertEqual(substrate, der_encoder.encode(asn1Object))
+        self.assertEqual(rfc4055.id_RSAES_OAEP, asn1Object[0])
         self.assertEqual(substrate, der_encoder.encode(asn1Object))
 
     def testOpenTypes(self):
@@ -113,8 +110,7 @@ class OAEPSHA256TestCase(unittest.TestCase):
 
         self.assertFalse(rest)
         self.assertTrue(asn1Object.prettyPrint())
-        self.assertTrue(rfc4055.id_RSAES_OAEP, asn1Object[0])
-        self.assertEqual(substrate, der_encoder.encode(asn1Object))
+        self.assertEqual(rfc4055.id_RSAES_OAEP, asn1Object[0])
         self.assertEqual(substrate, der_encoder.encode(asn1Object))
 
     def testOpenTypes(self):
@@ -147,10 +143,7 @@ class OAEPFullTestCase(unittest.TestCase):
 
         self.assertFalse(rest)
         self.assertTrue(asn1Object.prettyPrint())
-
-        self.assertTrue(rfc4055.id_RSAES_OAEP, asn1Object[0])
-
-        self.assertEqual(substrate, der_encoder.encode(asn1Object))
+        self.assertEqual(rfc4055.id_RSAES_OAEP, asn1Object[0])
         self.assertEqual(substrate, der_encoder.encode(asn1Object))
 
     def testOpenTypes(self):

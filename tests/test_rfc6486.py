@@ -1,8 +1,8 @@
 #
-# This file is part of pyasn1-modules software.
+# This file is part of pyasn1-alt-modules software.
 #
-# Copyright (c) 2019, Vigil Security, LLC
-# License: http://snmplabs.com/pyasn1/license.html
+# Copyright (c) 2019-2026, Vigil Security, LLC
+# License: http://vigilsec.com/pyasn1-alt-modules-license.txt
 #
 import sys
 import unittest
@@ -10,9 +10,10 @@ import unittest
 from pyasn1.codec.der.decoder import decode as der_decoder
 from pyasn1.codec.der.encoder import encode as der_encoder
 
-from pyasn1_modules import pem
-from pyasn1_modules import rfc5652
-from pyasn1_modules import rfc6486
+from pyasn1_alt_modules import pem
+from pyasn1_alt_modules import rfc5652
+from pyasn1_alt_modules import rfc6486
+from pyasn1_alt_modules import opentypemap
 
 
 class SignedManifestTestCase(unittest.TestCase):
@@ -57,7 +58,7 @@ C9ijmXiajracUe+7eCluqgXRE8yRtnscWoA/9fVFz1lPwgEeNHLoaK7Sqew=
     def testDerCodec(self):
         substrate = pem.readBase64fromText(self.manifest_pem_text)
 
-        layers = rfc5652.cmsContentTypesMap.copy()
+        layers = opentypemap.get('cmsContentTypesMap').copy()
 
         getNextLayer = {
             rfc5652.id_ct_contentInfo: lambda x: x['contentType'],
@@ -75,7 +76,6 @@ C9ijmXiajracUe+7eCluqgXRE8yRtnscWoA/9fVFz1lPwgEeNHLoaK7Sqew=
 
         while next_layer:
             asn1Object, rest = der_decoder(substrate, asn1Spec=layers[next_layer])
-
             self.assertFalse(rest)
             self.assertTrue(asn1Object.prettyPrint())
             self.assertEqual(substrate, der_encoder(asn1Object))
@@ -85,14 +85,17 @@ C9ijmXiajracUe+7eCluqgXRE8yRtnscWoA/9fVFz1lPwgEeNHLoaK7Sqew=
 
         self.assertEqual(0, asn1Object['version'])
 
+        counter = 0
         for f in asn1Object['fileList']:
             self.assertEqual('ZXSGBDBkL82TFGHuE4VOYtJP-E4.crl', f['file'])
+            counter += 1
+    
+        self.assertEqual(1, counter)
 
     def testOpenTypes(self):
         substrate = pem.readBase64fromText(self.manifest_pem_text)
-        asn1Object, rest = der_decoder(
-            substrate, asn1Spec=rfc5652.ContentInfo(), decodeOpenTypes=True)
-
+        asn1Object, rest = der_decoder(substrate,
+            asn1Spec=rfc5652.ContentInfo(), decodeOpenTypes=True)
         self.assertFalse(rest)
         self.assertTrue(asn1Object.prettyPrint())
         self.assertEqual(substrate, der_encoder(asn1Object))
@@ -100,19 +103,22 @@ C9ijmXiajracUe+7eCluqgXRE8yRtnscWoA/9fVFz1lPwgEeNHLoaK7Sqew=
         oid = asn1Object['content']['encapContentInfo']['eContentType']
         substrate = asn1Object['content']['encapContentInfo']['eContent']
 
-        self.assertIn(oid, rfc5652.cmsContentTypesMap)
+        cmsContentTypesMap = opentypemap.get('cmsContentTypesMap')
+        self.assertIn(oid, cmsContentTypesMap)
 
-        asn1Object, rest = der_decoder(
-            substrate, asn1Spec=rfc5652.cmsContentTypesMap[oid],
-            decodeOpenTypes=True)
-
+        asn1Object, rest = der_decoder(substrate,
+            asn1Spec=cmsContentTypesMap[oid], decodeOpenTypes=True)
         self.assertFalse(rest)
         self.assertTrue(asn1Object.prettyPrint())
         self.assertEqual(substrate, der_encoder(asn1Object))
         self.assertEqual(0, asn1Object['version'])
 
+        counter = 0
         for f in asn1Object['fileList']:
             self.assertEqual('ZXSGBDBkL82TFGHuE4VOYtJP-E4.crl', f['file'])
+            counter += 1
+    
+        self.assertEqual(1, counter)
 
 
 suite = unittest.TestLoader().loadTestsFromModule(sys.modules[__name__])
