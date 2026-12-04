@@ -2,7 +2,7 @@
 # This file is part of pyasn1-alt-modules software.
 #
 # Created by Russ Housley.
-# Modified by Russ Housley for for Errata 9383 in RFC9908Section5_3TestCase.
+# Modified by Russ Housley for for Errata 9389 in RFC9908Section5_3TestCase.
 #
 # Copyright (c) 2025-2026, Vigil Security, LLC
 # License: http://vigilsec.com/pyasn1-alt-modules-license.txt
